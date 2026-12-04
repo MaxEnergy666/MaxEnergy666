@@ -3,409 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10162e">
+  <meta name="theme-color" content="#f3ebd8">
+  <meta name="description" content="移动接收碗，在陨石和爆炸中接住星星。">
   <title>星星接收站 · Max</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: "Instrument Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0a1025;
-      color: #f5f4ed;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      background: radial-gradient(circle at 50% 12%, #202e59 0, #101832 48%, #080d1e 100%);
-    }
-
-    main {
-      width: min(100% - 32px, 720px);
-      min-height: 100vh;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 28px 0;
-    }
-
-    .topline, .scoreboard, .bottomline {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .topline { margin-bottom: 20px; }
-
-    h1 { margin: 0; font-size: clamp(26px, 3.2vw, 42px); letter-spacing: .02em; }
-
-    .back {
-      color: #a7f2e4;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .back:hover, .back:focus-visible { text-decoration: underline; }
-
-    .game-shell {
-      padding: clamp(10px, 2vw, 18px);
-      border: 1px solid #3c4c78;
-      border-radius: 22px;
-      background: #111a36;
-      box-shadow: 0 24px 70px #0007;
-    }
-
-    .scoreboard {
-      padding: 0 8px 14px;
-      color: #c8d2ed;
-      font-size: 16px;
-      font-weight: 600;
-    }
-
-    .scoreboard strong { color: #ffe085; font-size: 24px; font-variant-numeric: tabular-nums; }
-
-    .canvas-wrap { position: relative; overflow: hidden; border-radius: 13px; }
-
-    canvas {
-      display: block;
-      width: 100%;
-      aspect-ratio: 12 / 7;
-      touch-action: none;
-      background: #142144;
-    }
-
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 14px;
-      padding: 24px;
-      background: #0d1532bd;
-      text-align: center;
-      backdrop-filter: blur(4px);
-    }
-
-    .overlay[hidden] { display: none; }
-
-    .overlay h2 { margin: 0; font-size: clamp(25px, 4vw, 40px); }
-
-    .overlay p { margin: 0; color: #d7ddf2; font-size: 16px; }
-
-    button {
-      min-width: 150px;
-      margin-top: 6px;
-      padding: 12px 24px;
-      border: 0;
-      border-radius: 999px;
-      background: #ffe085;
-      color: #172042;
-      font: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #d9af55;
-    }
-
-    button:hover { background: #ffebac; }
-    button:active { transform: translateY(3px); box-shadow: 0 2px 0 #d9af55; }
-    button:focus-visible, .back:focus-visible { outline: 3px solid #82edd8; outline-offset: 4px; }
-
-    .bottomline {
-      margin-top: 14px;
-      color: #d4dcf0;
-      font-size: 15px;
-    }
-
-    .bottomline p { margin: 0; }
-
-    .legend { white-space: nowrap; }
-    .legend .star { color: #ffe085; }
-    .legend .meteor { color: #ff8e9a; }
-
-    @media (max-width: 650px) {
-      main { width: min(100% - 20px, 720px); padding: 18px 0; justify-content: flex-start; }
-      .topline { margin-bottom: 15px; }
-      .back { font-size: 14px; }
-      .scoreboard { font-size: 14px; }
-      .scoreboard strong { font-size: 20px; }
-      .bottomline { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .overlay { gap: 9px; }
-      .overlay p { font-size: 14px; }
-      button { margin-top: 2px; padding: 10px 19px; font-size: 16px; }
-    }
-  </style>
+  <link rel="stylesheet" href="star-catcher.css">
+  <script type="module" src="star-catcher.js"></script>
 </head>
 <body>
-  <main>
-    <div class="topline">
-      <h1>星星接收站 ✨</h1>
-      <a class="back" href="https://github.com/MaxEnergy666">返回 Max 的主页</a>
-    </div>
+  <main class="station">
+    <header class="masthead">
+      <h1><span class="station-mark" aria-hidden="true">✷</span>星星接收站</h1>
+      <a class="back" href="https://github.com/MaxEnergy666"><span aria-hidden="true">↖</span> 返回 GitHub</a>
+    </header>
 
-    <section class="game-shell" aria-label="星星接收站游戏">
-      <div class="scoreboard" aria-live="polite">
-        <span>本局 <strong id="score">0</strong></span>
-        <span>最高 <strong id="best">0</strong></span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="game" width="960" height="560" aria-label="移动飞船接住星星，躲开陨石"></canvas>
-        <div class="overlay" id="overlay">
-          <h2 id="overlay-title">准备好接住星星了吗？</h2>
-          <p id="overlay-text">接住黄色星星，避开红色陨石。</p>
-          <button id="start" type="button">开始游戏</button>
+    <section class="cabinet" aria-label="星星接收站游戏">
+      <dl class="dashboard">
+        <div class="readout"><dt>本局分数</dt><dd id="score">000</dd></div>
+        <div class="readout"><dt>最高分</dt><dd id="best">000</dd></div>
+        <div class="readout"><dt>气象</dt><dd class="phase" id="phase" data-level="0">微风</dd></div>
+        <div class="readout misses" id="misses"><dt>漏接</dt><dd id="miss-count">0 / 5</dd></div>
+      </dl>
+
+      <div class="arena" id="arena" tabindex="0" aria-label="接星场地" aria-describedby="controls">
+        <canvas id="game" width="1000" height="520" role="img" aria-label="星星、陨石和可以左右移动的接收碗"></canvas>
+        <p class="phase-notice" id="phase-notice" hidden></p>
+        <div class="panel" id="panel">
+          <div class="panel-body">
+            <h2 id="panel-title">接住今晚的星星</h2>
+            <p id="panel-copy">每颗星星值 10 分。撞上陨石、被炸弹波及或漏接 5 颗，游戏结束。</p>
+            <button type="button" class="primary" id="start"><span id="start-label">开始游戏</span><span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </div>
-      <div class="bottomline">
-        <p>键盘用 ← → 或 A D 移动，手机在画面上左右滑动。</p>
-        <p class="legend"><span class="star">★</span> +10 分　<span class="meteor">●</span> 游戏结束</p>
-      </div>
+
+      <footer class="console-base">
+        <ul class="rules" aria-label="物件说明">
+          <li><span class="symbol star" aria-hidden="true">★</span> 星星 +10</li>
+          <li><span class="symbol rock" aria-hidden="true"></span> 躲开陨石</li>
+          <li><span class="symbol bomb" aria-hidden="true"></span> 离开爆炸区</li>
+        </ul>
+        <button type="button" class="pause" id="pause" hidden>暂停</button>
+      </footer>
     </section>
+
+    <p id="controls" class="controls">
+      <span class="keys"><kbd>←</kbd><kbd>→</kbd> 或 <kbd>A</kbd><kbd>D</kbd> 移动 · <kbd>Esc</kbd> 暂停</span>
+      <span class="swipe">手指在画面上左右滑动</span>
+    </p>
+    <p class="visually-hidden" role="status" id="announcement"></p>
+    <noscript><p class="controls">请启用 JavaScript 后开始游戏。</p></noscript>
   </main>
-
-  <script>
-    const canvas = document.querySelector('#game');
-    const context = canvas.getContext('2d');
-    const scoreElement = document.querySelector('#score');
-    const bestElement = document.querySelector('#best');
-    const overlay = document.querySelector('#overlay');
-    const overlayTitle = document.querySelector('#overlay-title');
-    const overlayText = document.querySelector('#overlay-text');
-    const startButton = document.querySelector('#start');
-    const width = canvas.width;
-    const height = canvas.height;
-    const playerY = 485;
-    const stars = Array.from({ length: 60 }, (_, index) => ({
-      x: (index * 137 + 41) % width,
-      y: (index * 97 + 23) % 450,
-      radius: index % 4 === 0 ? 2 : 1,
-      alpha: .25 + (index % 5) * .1
-    }));
-
-    let best = 0;
-    try { best = Number(localStorage.getItem('max-star-catcher-best')) || 0; } catch (_) {}
-    bestElement.textContent = best;
-
-    let playerX = width / 2;
-    let score = 0;
-    let elapsed = 0;
-    let spawnClock = 0;
-    let objects = [];
-    let running = false;
-    let lastFrame = 0;
-    let leftPressed = false;
-    let rightPressed = false;
-
-    function showOverlay(title, message, button) {
-      overlayTitle.textContent = title;
-      overlayText.textContent = message;
-      startButton.textContent = button;
-      overlay.hidden = false;
-    }
-
-    function startGame() {
-      playerX = width / 2;
-      score = 0;
-      elapsed = 0;
-      spawnClock = 0;
-      objects = [{ x: width / 2, y: -25, kind: 'star', rotation: 0 }];
-      scoreElement.textContent = '0';
-      overlay.hidden = true;
-      running = true;
-      lastFrame = 0;
-      requestAnimationFrame(frame);
-    }
-
-    function endGame() {
-      running = false;
-      if (score > best) {
-        best = score;
-        bestElement.textContent = best;
-        try { localStorage.setItem('max-star-catcher-best', String(best)); } catch (_) {}
-      }
-      showOverlay('这一局收到了 ' + score + ' 分星光', '再来一次，看看能接住多少颗。', '再玩一次');
-      draw();
-    }
-
-    function spawnObject() {
-      const kind = elapsed > 5 && Math.random() < Math.min(.13 + elapsed / 220, .32)
-        ? 'meteor'
-        : 'star';
-      objects.push({
-        x: 45 + Math.random() * (width - 90),
-        y: -30,
-        kind,
-        rotation: Math.random() * Math.PI
-      });
-    }
-
-    function movePointer(event) {
-      if (!running) return;
-      const bounds = canvas.getBoundingClientRect();
-      playerX = Math.max(40, Math.min(width - 40,
-        (event.clientX - bounds.left) / bounds.width * width));
-    }
-
-    function update(delta) {
-      elapsed += delta;
-      spawnClock += delta;
-      const spawnInterval = Math.max(.44, .9 - elapsed * .008);
-
-      if (spawnClock >= spawnInterval) {
-        spawnClock -= spawnInterval;
-        spawnObject();
-      }
-
-      const direction = Number(rightPressed) - Number(leftPressed);
-      playerX = Math.max(40, Math.min(width - 40, playerX + direction * delta * 520));
-      const fallSpeed = Math.min(290, 175 + elapsed * 3);
-
-      for (const object of objects) {
-        object.y += fallSpeed * delta;
-        object.rotation += delta * 1.4;
-
-        if (object.y > playerY - 24 && object.y < playerY + 27
-            && Math.abs(object.x - playerX) < 46) {
-          object.y = height + 50;
-          if (object.kind === 'meteor') {
-            endGame();
-            return;
-          }
-          score += 10;
-          scoreElement.textContent = score;
-        }
-      }
-
-      objects = objects.filter(object => object.y < height + 35);
-    }
-
-    function drawStar(x, y, radius, rotation) {
-      context.save();
-      context.translate(x, y);
-      context.rotate(rotation);
-      context.beginPath();
-      for (let point = 0; point < 10; point++) {
-        const angle = -Math.PI / 2 + point * Math.PI / 5;
-        const distance = point % 2 === 0 ? radius : radius * .46;
-        const xPoint = Math.cos(angle) * distance;
-        const yPoint = Math.sin(angle) * distance;
-        if (point === 0) context.moveTo(xPoint, yPoint);
-        else context.lineTo(xPoint, yPoint);
-      }
-      context.closePath();
-      context.fillStyle = '#ffe085';
-      context.shadowColor = '#ffe085';
-      context.shadowBlur = 20;
-      context.fill();
-      context.restore();
-    }
-
-    function drawShip() {
-      context.save();
-      context.translate(playerX, playerY);
-      context.shadowColor = '#73e6d3';
-      context.shadowBlur = 22;
-      context.fillStyle = '#68e2cb';
-      context.beginPath();
-      context.moveTo(-43, 2);
-      context.quadraticCurveTo(-40, 35, 0, 37);
-      context.quadraticCurveTo(40, 35, 43, 2);
-      context.closePath();
-      context.fill();
-      context.shadowBlur = 0;
-      context.fillStyle = '#e9fff7';
-      context.beginPath();
-      context.ellipse(0, 2, 45, 10, 0, 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = '#1b5b79';
-      context.beginPath();
-      context.ellipse(0, 3, 32, 6, 0, 0, Math.PI * 2);
-      context.fill();
-      context.fillStyle = '#fff2b0';
-      context.beginPath();
-      context.arc(0, 24, 4, 0, Math.PI * 2);
-      context.fill();
-      context.restore();
-    }
-
-    function draw() {
-      const sky = context.createLinearGradient(0, 0, 0, height);
-      sky.addColorStop(0, '#142248');
-      sky.addColorStop(1, '#283963');
-      context.fillStyle = sky;
-      context.fillRect(0, 0, width, height);
-
-      for (const star of stars) {
-        context.fillStyle = `rgba(211, 231, 255, ${star.alpha})`;
-        context.beginPath();
-        context.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        context.fill();
-      }
-
-      context.fillStyle = '#344771';
-      context.beginPath();
-      context.moveTo(0, height);
-      context.lineTo(0, 470);
-      context.quadraticCurveTo(170, 390, 320, 485);
-      context.quadraticCurveTo(550, 385, 710, 480);
-      context.quadraticCurveTo(840, 420, width, 460);
-      context.lineTo(width, height);
-      context.fill();
-
-      for (const object of objects) {
-        if (object.kind === 'star') {
-          drawStar(object.x, object.y, 22, object.rotation);
-        } else {
-          context.fillStyle = '#ff8797';
-          context.shadowColor = '#ff566f';
-          context.shadowBlur = 18;
-          context.beginPath();
-          context.arc(object.x, object.y, 22, 0, Math.PI * 2);
-          context.fill();
-          context.shadowBlur = 0;
-          context.fillStyle = '#9b435f';
-          context.beginPath();
-          context.arc(object.x - 6, object.y + 5, 5, 0, Math.PI * 2);
-          context.fill();
-        }
-      }
-
-      drawShip();
-    }
-
-    function frame(timestamp) {
-      if (!running) return;
-      const delta = lastFrame ? Math.min((timestamp - lastFrame) / 1000, .05) : 0;
-      lastFrame = timestamp;
-      update(delta);
-      draw();
-      if (running) requestAnimationFrame(frame);
-    }
-
-    startButton.addEventListener('click', startGame);
-    canvas.addEventListener('pointerdown', movePointer);
-    canvas.addEventListener('pointermove', movePointer);
-    document.addEventListener('keydown', event => {
-      if (['ArrowLeft', 'ArrowRight', ' ', 'a', 'd', 'A', 'D'].includes(event.key)) {
-        event.preventDefault();
-      }
-      if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') leftPressed = true;
-      if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd') rightPressed = true;
-      if (event.key === ' ' && !running) startGame();
-    });
-    document.addEventListener('keyup', event => {
-      if (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a') leftPressed = false;
-      if (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd') rightPressed = false;
-    });
-    window.addEventListener('blur', () => { leftPressed = false; rightPressed = false; });
-    document.addEventListener('visibilitychange', () => { lastFrame = 0; });
-
-    draw();
-  </script>
 </body>
 </html>

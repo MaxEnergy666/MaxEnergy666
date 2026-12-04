@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://maxenergy666.github.io/MaxEnergy666/">
-    <img src="https://raw.githubusercontent.com/MaxEnergy666/MaxEnergy666/main/star-catcher-preview.svg" width="850" alt="星星接收站小游戏，点击开始游戏">
+    <img src="https://raw.githubusercontent.com/MaxEnergy666/MaxEnergy666/main/star-catcher-preview-v2.webp" width="850" alt="星星接收站小游戏，点击开始游戏">
   </a>
 </p>
 
