@@ -3,6 +3,12 @@
 <p align="center">华南理工大学 · 软件工程与工商管理双学位在读 · 正在寻找 <strong>AI 产品经理实习</strong></p>
 
 <p align="center">
+  <a href="https://maxenergy666.github.io/MaxEnergy666/">
+    <img src="https://raw.githubusercontent.com/MaxEnergy666/MaxEnergy666/main/star-catcher-preview.svg" width="850" alt="星星接收站小游戏，点击开始游戏">
+  </a>
+</p>
+
+<p align="center">
   <a href="https://github.com/MaxEnergy666/UML-Major-Project">产品设计</a> ·
   <a href="https://github.com/MaxEnergy666/Automated-Web-Acceptance-Agent/blob/main/docs/P6_EVALUATION.md">Agent 评测</a> ·
   <a href="https://github.com/MaxEnergy666/Harlo">多智能体研究</a> ·
