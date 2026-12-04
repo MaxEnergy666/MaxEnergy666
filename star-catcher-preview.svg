@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 220" width="850" height="220" role="img" aria-label="星星接收站小游戏预览，点击图片开始游戏">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#152347"/>
+      <stop offset="1" stop-color="#35436c"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5"/></filter>
+    <style>
+      .fall-a { animation: fall-a 3.6s linear infinite; }
+      .fall-b { animation: fall-b 4.4s linear infinite; }
+      .fall-c { animation: fall-c 5s linear infinite; }
+      .ship { animation: drift 3.6s ease-in-out infinite; }
+      .twinkle { animation: twinkle 2.2s ease-in-out infinite alternate; }
+      @keyframes fall-a { from { transform: translateY(-100px) rotate(0deg); } to { transform: translateY(250px) rotate(120deg); } }
+      @keyframes fall-b { from { transform: translateY(-180px) rotate(0deg); } to { transform: translateY(250px) rotate(-150deg); } }
+      @keyframes fall-c { from { transform: translateY(-260px) rotate(0deg); } to { transform: translateY(250px) rotate(180deg); } }
+      @keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(80px); } }
+      @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+  <rect width="850" height="220" rx="18" fill="url(#sky)"/>
+  <g fill="#d5e7ff">
+    <circle cx="78" cy="36" r="1.7"/><circle cx="142" cy="108" r="1"/>
+    <circle cx="220" cy="60" r="1.2"/><circle cx="300" cy="25" r="1"/>
+    <circle cx="467" cy="110" r="1.5"/><circle cx="542" cy="52" r="1.2"/>
+    <circle cx="654" cy="27" r="1.5"/><circle cx="788" cy="102" r="1"/>
+  </g>
+  <g class="twinkle" fill="#ffe7a0"><circle cx="364" cy="74" r="2"/><circle cx="710" cy="89" r="2"/></g>
+  <path d="M0 196 Q110 156 185 190 Q270 145 380 191 Q470 153 575 193 Q708 145 850 187 V220 H0Z" fill="#3d527c"/>
+  <g fill="#ffe18a">
+    <path class="fall-a" d="M600 50l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+    <path class="fall-b" d="M725 100l4 10 11 1-8 7 3 11-10-6-10 6 3-11-8-7 11-1z"/>
+    <path class="fall-c" d="M515 115l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z"/>
+  </g>
+  <g class="ship">
+    <ellipse cx="600" cy="190" rx="45" ry="15" fill="#82edda" opacity=".7" filter="url(#glow)"/>
+    <path d="M557 181q5 38 43 38t43-38z" fill="#72e4ce"/>
+    <ellipse cx="600" cy="181" rx="43" ry="10" fill="#f2fff9"/>
+    <ellipse cx="600" cy="182" rx="30" ry="5" fill="#224c6c"/>
+  </g>
+  <text x="38" y="57" fill="#a2f0e2" font-size="14" font-family="Arial, sans-serif" font-weight="700" letter-spacing="3">STAR CATCHER</text>
+  <text x="38" y="112" fill="#fff9e8" font-size="36" font-family="Arial, sans-serif" font-weight="700">星星接收站</text>
+  <text x="38" y="146" fill="#d7e2f5" font-size="17" font-family="Arial, sans-serif">接住星星，躲开陨石。点开玩一局。</text>
+  <rect x="38" y="164" width="120" height="35" rx="17.5" fill="#ffe18a"/>
+  <text x="98" y="187" text-anchor="middle" fill="#1c2850" font-size="15" font-family="Arial, sans-serif" font-weight="700">开始游戏</text>
+</svg>
