@@ -1,9 +1,16 @@
 <h1 align="center">Hi, I'm Max He 👋</h1>
 
 <p align="center">
-  I'm pursuing a dual degree in <strong>Software Engineering</strong> and <strong>Business Administration</strong><br>
-  at South China University of Technology. I'm looking for an <strong>AI product management internship</strong>.
+  I'm an undergraduate at South China University of Technology (SCUT),<br>
+  pursuing a dual degree in <strong>Software Engineering</strong> and <strong>Business Administration</strong>.
 </p>
+
+<p align="center">
+  I've been admitted by recommendation for graduate study at SCUT's<br>
+  <strong>School of Computer Science and Engineering (CSE)</strong>.
+</p>
+
+<p align="center">I'm looking for an <strong>AI product management internship</strong>.</p>
 
 <p align="center">
   <a href="https://maxenergy666.github.io/MaxEnergy666/">
